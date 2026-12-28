@@ -1,4 +1,6 @@
-﻿#include "Utility/CommonFrontendGameUserSettings.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Utility/CommonFrontendGameUserSettings.h"
 
 #include "Utility/DeveloperSettings/CommonFrontendDeveloperSettings.h"
 #include "AudioDevice.h"

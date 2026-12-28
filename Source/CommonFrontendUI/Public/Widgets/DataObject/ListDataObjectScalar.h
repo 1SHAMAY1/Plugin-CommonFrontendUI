@@ -1,4 +1,6 @@
-﻿#pragma once
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#pragma once
 
 #include "CoreMinimal.h"
 #include "CommonNumericTextBlock.h"
@@ -12,7 +14,7 @@
  * Extends UListDataObjectValue to allow editing, formatting, and converting scalar values to and from strings.
  *
  * Key Features:
- * - Supports separate display and output value ranges (e.g., [0–100] for display but [0.0–1.0] for output).
+ * - Supports separate display and output value ranges (e.g., [0-100] for display but [0.0-1.0] for output).
  * - Customizable numeric formatting options, including decimal precision and numeric type (e.g., percentage).
  * - Integrates with slider UI to convert values between slider position and final output.
  * - Includes logic to reset to default, respond to data dependencies, and handle formatting conversions.
@@ -25,13 +27,13 @@ class COMMONFRONTENDUI_API UListDataObjectScalar : public UListDataObjectValue
 	GENERATED_BODY()
 
 public:
-	/** The range of values displayed to the user (e.g., 0–100 for a volume slider). */
+	/** The range of values displayed to the user (e.g., 0-100 for a volume slider). */
 	LIST_DATA_ACCESSOR(TRange<float>, DisplayValueRange)
 
-	/** The actual output range used in backend logic (e.g., 0.0–1.0 for normalized values). */
+	/** The actual output range used in backend logic (e.g., 0.0-1.0 for normalized values). */
 	LIST_DATA_ACCESSOR(TRange<float>, OutputValueRange)
 
-	/** The step size for the slider or increment control (e.g., 0.1 = 10 steps in a 0–1 range). */
+	/** The step size for the slider or increment control (e.g., 0.1 = 10 steps in a 0-1 range). */
 	LIST_DATA_ACCESSOR(float, SliderStepSize)
 
 	/** The numeric type used for display (raw number, percentage, etc.). */

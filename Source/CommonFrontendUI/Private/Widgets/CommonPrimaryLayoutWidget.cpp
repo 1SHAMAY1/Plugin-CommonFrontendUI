@@ -1,4 +1,6 @@
-﻿#include "Widgets/CommonPrimaryLayoutWidget.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/CommonPrimaryLayoutWidget.h"
 
 UCommonActivatableWidgetContainerBase* UCommonPrimaryLayoutWidget::FindStackByTag(const FGameplayTag& InTag) const
 {

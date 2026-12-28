@@ -1,4 +1,6 @@
-﻿#pragma once
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#pragma once
 
 #include "CoreMinimal.h"
 #include "Widgets/DataObject/ListDataObjectValue.h"

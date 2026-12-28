@@ -1,4 +1,6 @@
-﻿#include "Data/OptionsDataInteractionHelper.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Data/OptionsDataInteractionHelper.h"
 
 #include "Utility/CommonFrontendLibrary.h"
 #include "Utility/CommonFrontendGameUserSettings.h"

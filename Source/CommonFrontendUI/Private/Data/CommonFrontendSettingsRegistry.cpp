@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Data/CommonFrontendSettingsRegistry.h"
 
 #include "CommonNumericTextBlock.h"
@@ -374,7 +376,6 @@ bool UFrontendSettingDependency::CanEdit_Implementation(UGameUserSettings* Setti
 	FString CurrentValueStr;
 	bool bFound = false;
 
-	// 1. Try to find a function (Getter)
 	if (UFunction* Function = Settings->FindFunction(SourceSettingName))
 	{
 		// We only support simple getters with no params and a return value
@@ -425,7 +426,6 @@ bool UFrontendSettingDependency::CanEdit_Implementation(UGameUserSettings* Setti
 		}
 	}
 	
-	// 2. Try to find a property
 	if (!bFound)
 	{
 		if (FProperty* Prop = Settings->GetClass()->FindPropertyByName(SourceSettingName))

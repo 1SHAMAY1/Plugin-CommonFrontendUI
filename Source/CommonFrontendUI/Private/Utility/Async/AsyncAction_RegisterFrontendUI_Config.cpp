@@ -1,4 +1,6 @@
-﻿#include "Utility/Async/AsyncAction_RegisterFrontendUI_Config.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Utility/Async/AsyncAction_RegisterFrontendUI_Config.h"
 #include "Subsystems/CommonFrontendUI_Subsystem.h"
 
 UAsyncAction_RegisterFrontendUI_Config* UAsyncAction_RegisterFrontendUI_Config::RegisterFrontendUI_Config(

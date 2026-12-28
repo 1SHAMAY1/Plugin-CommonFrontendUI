@@ -1,4 +1,6 @@
-﻿#include "Widgets/DataObject/ListDataObjectResolution.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/DataObject/ListDataObjectResolution.h"
 
 #include "Utility/CommonFrontendLibrary.h"
 #include "Utility/CommonFrontendGameUserSettings.h"

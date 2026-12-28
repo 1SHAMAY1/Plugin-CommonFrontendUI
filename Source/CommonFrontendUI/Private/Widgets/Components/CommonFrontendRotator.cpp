@@ -1,4 +1,6 @@
-﻿#include "Widgets/Components/CommonFrontendRotator.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/Components/CommonFrontendRotator.h"
 
 #include "CommonTextBlock.h"
 

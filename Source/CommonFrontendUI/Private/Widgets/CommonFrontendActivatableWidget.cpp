@@ -1,4 +1,6 @@
-﻿#include "Widgets/CommonFrontendActivatableWidget.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/CommonFrontendActivatableWidget.h"
 
 #include "Data/CommonFrontendUI_DataConfig.h"
 #include "Subsystems/CommonFrontendUI_Subsystem.h"

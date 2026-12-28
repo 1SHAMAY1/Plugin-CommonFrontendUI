@@ -1,4 +1,6 @@
-﻿#include "Widgets/CommonFrontendDetails.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/CommonFrontendDetails.h"
 
 #include "CommonLazyImage.h"
 #include "CommonRichTextBlock.h"

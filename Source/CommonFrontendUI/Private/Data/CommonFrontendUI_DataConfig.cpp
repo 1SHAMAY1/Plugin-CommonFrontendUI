@@ -1,4 +1,6 @@
-﻿#include "Data/CommonFrontendUI_DataConfig.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Data/CommonFrontendUI_DataConfig.h"
 
 TSoftClassPtr<UCommonFrontendActivatableWidget> UCommonFrontendUI_DataConfig::GetWidgetClassByAssociatedTag(
 	const FGameplayTag& InAssociatedTag) const

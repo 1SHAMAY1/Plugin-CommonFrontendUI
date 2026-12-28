@@ -1,4 +1,6 @@
-﻿#include "Utility/Async/AsyncAction_PushFrontendWidgetToStack.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Utility/Async/AsyncAction_PushFrontendWidgetToStack.h"
 #include "Subsystems/CommonFrontendUI_Subsystem.h"
 
 UAsyncAction_PushFrontendWidgetToStack* UAsyncAction_PushFrontendWidgetToStack::PushWidgetToStack(

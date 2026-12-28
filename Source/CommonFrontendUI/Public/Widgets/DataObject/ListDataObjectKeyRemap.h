@@ -1,4 +1,6 @@
-﻿#pragma once
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#pragma once
 
 #include "CoreMinimal.h"
 #include "CommonInputTypeEnum.h"
@@ -56,7 +58,7 @@ public:
 
 private:
 
-	/** Retrieves a pointer to the player’s actual key mapping this object represents. */
+	/** Retrieves a pointer to the player's actual key mapping this object represents. */
 	FPlayerKeyMapping* GetOwningKeyMapping() const;
 
 	/** Cached reference to the owning input user settings. */

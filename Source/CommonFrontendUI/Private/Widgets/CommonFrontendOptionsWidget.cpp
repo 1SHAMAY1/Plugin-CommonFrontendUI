@@ -1,4 +1,6 @@
-﻿#include "Widgets/CommonFrontendOptionsWidget.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/CommonFrontendOptionsWidget.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Engine/LocalPlayer.h"
 

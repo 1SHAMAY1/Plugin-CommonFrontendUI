@@ -1,4 +1,6 @@
-﻿#include "Widgets/Components/CommonFrontendTabListWidgetBase.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/Components/CommonFrontendTabListWidgetBase.h"
 
 #include "CommonButtonGroupBase.h"
 #include "Widgets/Components/CommonFrontendButtonBase.h"

@@ -1,4 +1,6 @@
-﻿#include "Utility/Async/AsyncAction_PushChoiceScreen.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Utility/Async/AsyncAction_PushChoiceScreen.h"
 
 #include "Subsystems/CommonFrontendUI_Subsystem.h"
 

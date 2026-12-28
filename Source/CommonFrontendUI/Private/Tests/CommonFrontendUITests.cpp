@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -267,24 +269,20 @@ bool FCFUISaveModeHybridPerTabTest::RunTest(const FString& Parameters)
 	UListDataObjectScalar* AutoSaveVolume = MakeScalarSetting(true, BackingVolume, 1.0f, TEXT("Tab_Volume"));
 	UListDataObjectScalar* BufferedGamma = MakeScalarSetting(false, BackingGamma, 0.5f, TEXT("Tab_Gamma"));
 
-	// 1. Edit buffered setting first -> only buffered item is dirty.
 	BufferedGamma->SetCurrentValueFromSlider(0.85f);
 	TestTrue(TEXT("Buffered item is dirty"), IsSettingDirty(BufferedGamma));
 	TestFalse(TEXT("Auto-save item stays clean"), IsSettingDirty(AutoSaveVolume));
 
-	// 2. Edit auto-save setting on the same tab -> applies immediately WITHOUT wiping or committing buffered item.
 	AutoSaveVolume->SetCurrentValueFromSlider(0.2f);
 	TestEqual(TEXT("Auto-save applied immediately"), BackingVolume, 0.2f);
 	TestEqual(TEXT("Buffered backing value still untouched"), BackingGamma, 0.5f);
 	TestTrue(TEXT("Buffered item still dirty with pending value"), IsSettingDirty(BufferedGamma));
 	TestEqual(TEXT("Buffered item retained pending value"), BufferedGamma->GetCurrentValue(), 0.85f);
 
-	// 3. Discarding buffered item does NOT roll back the auto-saved item.
 	BufferedGamma->ClearBufferedChanges();
 	TestEqual(TEXT("Discarded buffered item restored to 0.5"), BufferedGamma->GetCurrentValue(), 0.5f);
 	TestEqual(TEXT("Auto-saved item remains at 0.2"), BackingVolume, 0.2f);
 
-	// 4. Editing and committing buffered item leaves auto-save item intact.
 	BufferedGamma->SetCurrentValueFromSlider(0.7f);
 	BufferedGamma->CommitBufferedChanges();
 	TestEqual(TEXT("Committed buffered item updated to 0.7"), BackingGamma, 0.7f);
@@ -306,7 +304,6 @@ bool FCFUIPerformanceProfileTest::RunTest(const FString& Parameters)
 	constexpr int32 HelperIterations = 10000;
 	constexpr int32 TabScanIterations = 1000;
 
-	// 1. Direct lambda getter/setter round-trips.
 	float TestFloat = 0.5f;
 	FOptionsDataInteractionHelper LambdaGet([&TestFloat]() { return FString::SanitizeFloat(TestFloat); }, nullptr);
 	FOptionsDataInteractionHelper LambdaSet(nullptr, [&TestFloat](const FString& V) { TestFloat = FCString::Atof(*V); });
@@ -320,7 +317,6 @@ bool FCFUIPerformanceProfileTest::RunTest(const FString& Parameters)
 	}
 	const double LambdaMs = (FPlatformTime::Seconds() - LambdaStart) * 1000.0;
 
-	// 2. Hybrid tab dirty-scan + commit pass across 20 mixed settings.
 	TArray<float> BackingValues;
 	BackingValues.Init(0.5f, 20);
 	TArray<UListDataObjectScalar*> TabItems;

@@ -1,4 +1,6 @@
-﻿#include "Widgets/CommonFrontendDataRegistry.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/CommonFrontendDataRegistry.h"
 #include "Engine/Engine.h"
 #include "Engine/LocalPlayer.h"
 

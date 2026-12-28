@@ -1,4 +1,6 @@
-﻿#include "Widgets/ListEntries/ListEntryWidgetBase.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/ListEntries/ListEntryWidgetBase.h"
 
 #include "CommonInputSubsystem.h"
 #include "Components/ListView.h"

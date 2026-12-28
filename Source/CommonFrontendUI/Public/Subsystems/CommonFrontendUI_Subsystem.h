@@ -1,4 +1,6 @@
-﻿#pragma once
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#pragma once
 
 #include "CoreMinimal.h"
 #include "Data/CommonFrontendUI_StructsAndEnums.h"
@@ -36,7 +38,7 @@ public:
 	/** Static utility function to get this subsystem from any context object */
 	static UCommonFrontendUI_Subsystem* Get(const UObject* WorldContext);
 
-	/** Subsystem initialization – triggers async config load if needed */
+	/** Subsystem initialization - triggers async config load if needed */
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 
 	/** Determines if this subsystem should be created based on context */

@@ -1,4 +1,6 @@
-﻿#include "Data/DataListEntryMappingConfig.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Data/DataListEntryMappingConfig.h"
 
 #include "Widgets/DataObject/ListDataObjectBase.h"
 

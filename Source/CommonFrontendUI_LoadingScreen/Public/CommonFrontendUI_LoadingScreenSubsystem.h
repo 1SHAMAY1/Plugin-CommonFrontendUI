@@ -1,4 +1,6 @@
-﻿#pragma once
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#pragma once
 
 #include "CoreMinimal.h"
 #include "Widgets/SWidget.h"
@@ -140,7 +142,7 @@ private:
 	/** Cached Slate widget instance for the active loading screen. */
 	TSharedPtr<SWidget> CachedCreatedLoadingScreenWidget;
 
-	/** Sets the tickable object’s tick type at runtime. */
+	/** Sets the tickable object's tick type at runtime. */
 	void SetTickableTickType(ETickableTickType NewTickType);
 	
 	/** Current tick type for this subsystem. */

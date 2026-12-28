@@ -1,4 +1,6 @@
-﻿#include "CommonFrontendUI_LoadingScreen.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "CommonFrontendUI_LoadingScreen.h"
 
 #define LOCTEXT_NAMESPACE "FCommonFrontendUI_LoadingScreenModule"
 

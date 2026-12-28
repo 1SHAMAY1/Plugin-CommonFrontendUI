@@ -1,4 +1,6 @@
-﻿#include "CommonFrontendLoadingScreenSettings.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "CommonFrontendLoadingScreenSettings.h"
 #include "Blueprint/UserWidget.h"
 
 TSubclassOf<UUserWidget> UCommonFrontendLoadingScreenSettings::GetLoadingScreenWidgetClassChecked() const

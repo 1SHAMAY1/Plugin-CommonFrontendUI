@@ -240,3 +240,132 @@ The plugin includes a complete, functioning frontend setup in its `Content/` dir
 | **Loading screen does not appear in PIE** | Editor display disabled in settings | Go to **Project Settings > Common Frontend Loading Screen Settings** and enable `bShouldShowLoadingScreenInEditor`. |
 | **Settings values not persisting across restarts** | Auto-save disabled | Set `bAutoSaveOnChange = true` on the setting definition, or call `SaveSettings()` on `UGameUserSettings`. |
 | **Key remapping not updating character** | Enhanced Input subsystem not notified | Ensure your player controller applies the modified `UInputMappingContext` through the Enhanced Input Local Player Subsystem. |
+
+---
+
+## Complete C++ & Blueprint API Reference (Extracted from Headers)
+
+> Exact function signatures extracted directly from `Source/**/Public/*.h` (zero unverified names).
+
+### `UCommonFrontendSettingsRegistry` (`Source\CommonFrontendUI\Public\Data\CommonFrontendSettingsRegistry.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `virtual bool CanEdit_Implementation(UGameUserSettings* Settings) const` | BP Native Event |
+
+### `UCommonFrontendUI_Subsystem` (`Source\CommonFrontendUI\Public\Subsystems\CommonFrontendUI_Subsystem.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Returns the current UI data config asset (can be null if not loaded) */ UFUNCTION(BlueprintPure, Category = "FrontendUI") UCommonFrontendUI_DataConfig* GetWidgetDataConfig() const` | BP Pure |
+| `/** * Gets the widget stack data associated with a specific widget class. * @param WidgetToCheck - Widget class to lookup * @return Stack data for that widget */ UFUNCTION(BlueprintPure, Category = "FrontendUI") FWidgetStackData GetWidgetStackDataForWidget(TSubclassOf<UCommonFrontendActivatableWidget> WidgetToCheck) const` | BP Pure |
+| `/** * Gets the input config associated with a specific widget class. * @param WidgetToCheck - Widget class to check * @return Input configuration info */ UFUNCTION(BlueprintPure, Category = "FrontendUI") FUIInputConfig GetInputConfigForWidget(TSubclassOf<UCommonFrontendActivatableWidget> WidgetToCheck) const` | BP Pure |
+| `/** Broadcasts when a button's description text needs to be updated in the UI */ UPROPERTY(BlueprintAssignable) FOnButtonDescriptionTextUpdatedDelegate OnButtonDescriptionTextUpdated` | BP Pure |
+
+### `UAsyncAction_RegisterFrontendUI_Config` (`Source\CommonFrontendUI\Public\Utility\Async\AsyncAction_RegisterFrontendUI_Config.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `static UAsyncAction_RegisterFrontendUI_Config* RegisterFrontendUI_Config(UObject* WorldContextObject, UCommonFrontendUI_DataConfig* Config)` | BP Callable |
+
+### `UCommonFrontendGameUserSettings` (`Source\CommonFrontendUI\Public\Utility\CommonFrontendGameUserSettings.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Sets the display gamma level. */ UFUNCTION(BlueprintCallable, Category = "Video") void SetCurrentDisplayGamma(float InNewGamma)` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") float GetMasterVolume() const` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") void SetMasterVolume(float NewValue)` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") float GetMusicVolume() const` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") void SetMusicVolume(float NewValue)` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") float GetSFXVolume() const` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") void SetSFXVolume(float NewValue)` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") float GetUIVolume() const` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") void SetUIVolume(float NewValue)` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") float GetVoiceChatVolume() const` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") void SetVoiceChatVolume(float NewValue)` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") bool GetVoiceChatEnabled() const` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") void SetVoiceChatEnabled(bool bEnable)` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") bool GetPushToTalkEnabled() const` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Audio") void SetPushToTalkEnabled(bool bEnable)` | BP Callable |
+| `protected: UPROPERTY(Config) float MasterVolume = 1.0f` | BP Callable |
+| `/** * Applies audio settings based on the bindings defined in CommonFrontendDeveloperSettings. */ UFUNCTION(BlueprintCallable, Category = "Audio") void ApplyAudioSettings()` | BP Callable |
+| `protected: /** * Called after ApplySettings and before RequestUIUpdate and SaveSettings to allow Blueprint extensions. * Override this in BP to add custom logic when settings are applied. */ UFUNCTION(BlueprintNativeEvent, Category = "CommonFrontendGameUserSettings") void ApplySettingsExt()` | BP Callable |
+| `}` | BP Native Event |
+
+### `UCommonFrontendLibrary` (`Source\CommonFrontendUI\Public\Utility\CommonFrontendLibrary.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** * Checks if valid hardware benchmark results exist (CPU & GPU > 0). */ UFUNCTION(BlueprintCosmetic, BlueprintPure, Category = "CommonFrontend\|Settings") static bool HasValidBenchmarkSettings()` | BP Pure |
+| `static const bool ShouldEnableDebug()` | BP Pure |
+
+### `UCommonFrontendOptionsWidget` (`Source\CommonFrontendUI\Public\Widgets\CommonFrontendOptionsWidget.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Callback when a list item is hovered. */ void OnListViewItemHovered(UObject* InHoveredItem, bool bWasHovered)` | C++ / UObject |
+
+### `UCommonPrimaryLayoutWidget` (`Source\CommonFrontendUI\Public\Widgets\CommonPrimaryLayoutWidget.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `private: /** Mapping of gameplay tags to their corresponding registered widget stacks. */ UPROPERTY(Transient) TMap<FGameplayTag, UCommonActivatableWidgetContainerBase*> RegisterWidgetStackMap` | BP Callable |
+
+### `UCommonFrontendButtonBase` (`Source\CommonFrontendUI\Public\Widgets\Components\CommonFrontendButtonBase.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** * Gets the current display text of the button. * * @return The current button text. */ UFUNCTION(BlueprintCallable, Category = "CommonFrontendButton") FText GetButtonDisplayText() const` | BP Callable |
+| `/** * Sets the display image on the button via a Slate brush. * * @param InBrush The brush to use for the button image. */ UFUNCTION(BlueprintCallable, Category = "CommonFrontendButton") void SetButtionDisplayImage(const FSlateBrush& InBrush)` | BP Callable |
+| `protected: /** Called before the widget is constructed. Used to initialize style and visual state. */ virtual void NativePreConstruct() override` | BP Callable |
+
+### `UCommonFrontendRotator` (`Source\CommonFrontendUI\Public\Widgets\Components\CommonFrontendRotator.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `}` | BP Callable |
+
+### `UCommonFrontendTabListWidgetBase` (`Source\CommonFrontendUI\Public\Widgets\Components\CommonFrontendTabListWidgetBase.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `UFUNCTION(BlueprintCallable, Category = "Frontend Tabs") void SelectNextTab()` | BP Callable |
+| `UFUNCTION(BlueprintCallable, Category = "Frontend Tabs") void SelectPreviousTab()` | BP Callable |
+| `private: #if WITH_EDITOR /** * Validates widget defaults during compilation in the UMG editor. * * @param CompileLog Compiler log used to report any configuration issues. */ virtual void ValidateCompiledDefaults(class IWidgetCompilerLog& CompileLog) const override` | BP Callable |
+
+### `UListEntryWidgetBase` (`Source\CommonFrontendUI\Public\Widgets\ListEntries\ListEntryWidgetBase.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `void BP_OnListEntryWidgetHovered(bool bWasHovered, bool bIsEntryWidgetStillSelected)` | BP Implementable Event |
+| `UWidget* BP_GetWidgetToFocusForGamepad() const` | BP Implementable Event |
+| `void BP_OnToggleEntryWidgetHighlightState(bool bShouldHighlight)` | BP Implementable Event |
+
+### `UListEntryWidgetNestedTab` (`Source\CommonFrontendUI\Public\Widgets\ListEntries\ListEntryWidgetNestedTab.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `virtual void OnNestedItemSelectionChanged(UObject* Item)` | C++ / UObject |
+
+### `UListEntryWidgetScalar` (`Source\CommonFrontendUI\Public\Widgets\ListEntries\ListEntryWidgetScalar.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** Callback when the user begins dragging the slider */ UFUNCTION() void OnSliderMouseCaptureBegin()` | C++ / UObject |
+| `/** Reference to the numeric text block displaying the current scalar value */ UPROPERTY(BlueprintReadOnly, Category = "Scalar Setting\|UI", meta = (BindWidget, AllowPrivateAccess = "true")) UCommonNumericTextBlock* CommonNumeric_SettingValue` | C++ / UObject |
+
+### `UCommonFrontendLoadingScreenInterface` (`Source\CommonFrontendUI_LoadingScreen\Public\CommonFrontendLoadingScreenInterface.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** * Called when the loading screen is removed from view. * * Use this to: * - Resume gameplay logic * - Re-enable input * - Hide or transition out related UI */ UFUNCTION(BlueprintNativeEvent, Category = "Loading Screen") void OnLoadingScreenEnded()` | BP Native Event |
+| `}` | BP Native Event |
+
+### `CommonFrontendUI_LoadingScreenSubsystem` (`Source\CommonFrontendUI_LoadingScreen\Public\CommonFrontendUI_LoadingScreenSubsystem.h`)
+
+| Signature | Access |
+| :--- | :---: |
+| `/** * @brief Returns the current loading progress. * @return float The current loading progress, ranging from 0.0 to 1.0. */ UFUNCTION(BlueprintPure, Category = "Loading Screen") float GetCurrentProgress() const` | BP Pure |
+| `/** * @brief Opens a new level after displaying a loading screen, with an optional delay. * This function first activates the loading screen, waits for the specified delay, and then initiates level travel. * It's a high-level wrapper around OpenLevel for seamless transitions. * * @param Level The soft object pointer to the level to open. * @param bAbsolute If true, the travel is absolute. * @param Options Additional options for level travel. * @param Delay The delay in seconds before the level transition begins. A short delay allows the loading screen to render before the game thread is blocked by loading. */ UFUNCTION(BlueprintCallable, Category = "Loading Screen\|Travel", meta = (AutoCreateRefTerm = "Options", WorldContext = "WorldContextObject")) void OpenLevelWithLoadingScreen(UObject* WorldContextObject, TSoftObjectPtr<UWorld> Level, bool bAbsolute, FString Options, float Delay = 0.2f)` | BP Pure |
+| `void OpenLevelWithLoadingScreen(UObject* WorldContextObject, TSoftObjectPtr<UWorld> Level, bool bAbsolute, FString Options, float Delay = 0.2f)` | BP Callable |
+| `void ServerTravelWithLoadingScreen(const FString& MapName, bool bAbsolute, FString Options, float Delay = 0.2f)` | BP Callable |

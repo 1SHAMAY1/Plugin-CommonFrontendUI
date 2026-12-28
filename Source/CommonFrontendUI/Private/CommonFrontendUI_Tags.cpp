@@ -1,4 +1,6 @@
-﻿#include "CommonFrontendUI_Tags.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "CommonFrontendUI_Tags.h"
 
 namespace CFUI_GameplayTags
 {

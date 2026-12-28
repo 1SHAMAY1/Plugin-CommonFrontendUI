@@ -1,4 +1,6 @@
-﻿#include "Widgets/ListEntries/ListEntryWidgetScalar.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/ListEntries/ListEntryWidgetScalar.h"
 
 #include "AnalogSlider.h"
 #include "CommonFrontendLibrary.h"

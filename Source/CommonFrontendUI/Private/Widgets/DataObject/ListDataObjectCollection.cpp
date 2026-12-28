@@ -1,4 +1,6 @@
-﻿#include "Widgets/DataObject/ListDataObjectCollection.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/DataObject/ListDataObjectCollection.h"
 
 void UListDataObjectCollection::AddChildListData(UListDataObjectBase* InChildListData)
 {

@@ -1,4 +1,6 @@
-﻿#include "CommonFrontendUI_LoadingScreenSubsystem.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "CommonFrontendUI_LoadingScreenSubsystem.h"
 
 #include "CommonFrontendLoadingScreenInterface.h"
 #include "CommonFrontendLoadingScreenSettings.h"

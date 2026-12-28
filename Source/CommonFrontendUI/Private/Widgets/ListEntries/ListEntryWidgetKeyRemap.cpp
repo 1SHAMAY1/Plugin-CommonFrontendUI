@@ -1,4 +1,6 @@
-﻿#include "Widgets/ListEntries/ListEntryWidgetKeyRemap.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/ListEntries/ListEntryWidgetKeyRemap.h"
 
 #include "Widgets/Components/CommonFrontendButtonBase.h"
 #include "Widgets/CommonFrontendKeyRemapScreen.h"

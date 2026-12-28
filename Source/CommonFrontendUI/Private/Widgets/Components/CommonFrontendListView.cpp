@@ -1,4 +1,6 @@
-﻿#include "Widgets/Components/CommonFrontendListView.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Widgets/Components/CommonFrontendListView.h"
 #if WITH_EDITOR
 #include "Editor\WidgetCompilerLog.h"
 # endif

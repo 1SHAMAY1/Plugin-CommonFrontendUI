@@ -1,4 +1,6 @@
-﻿#include "Subsystems/CommonFrontendUI_Subsystem.h"
+// Copyright (c) 2026 Shankharaj Datta. All Rights Reserved. Licensed under the MIT License.
+
+#include "Subsystems/CommonFrontendUI_Subsystem.h"
 #include "Engine/GameInstance.h"
 
 #include "Widgets/CommonFrontendChoiceScreen.h"
