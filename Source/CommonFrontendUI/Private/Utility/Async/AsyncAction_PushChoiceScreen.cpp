@@ -31,14 +31,18 @@ void UAsyncAction_PushChoiceScreen::Activate()
 		return;
 	}
 
+	TWeakObjectPtr<UAsyncAction_PushChoiceScreen> WeakThis(this);
 	Subsystem->PushChoiceScreenToModalStackAsync(
 		CachedTitle,
 		CachedMessage,
 		CachedButtonLabels,
-		[this](const FString& SelectedLabel)
+		[WeakThis](const FString& SelectedLabel)
 		{
-			OnButtonClicked.Broadcast(SelectedLabel);
-			SetReadyToDestroy();
+			if (WeakThis.IsValid())
+			{
+				WeakThis->OnButtonClicked.Broadcast(SelectedLabel);
+				WeakThis->SetReadyToDestroy();
+			}
 		}
 	);
 }

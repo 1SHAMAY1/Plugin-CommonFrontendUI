@@ -82,7 +82,10 @@ void UListDataObjectBase::NotifyListDataModified(UListDataObjectBase* ModifiedDa
 
 	if (bShouldApplyChangeImmediatly)
 	{
-		UCommonFrontendLibrary::GetCommonFrontendGameUserSettings()->ApplySettings(true);
+		if (UCommonFrontendGameUserSettings* Settings = UCommonFrontendLibrary::GetCommonFrontendGameUserSettings())
+		{
+			Settings->ApplySettings(true);
+		}
 	}
 }
 

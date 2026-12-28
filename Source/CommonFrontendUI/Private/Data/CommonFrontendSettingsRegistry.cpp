@@ -50,8 +50,9 @@ UCommonFrontendSettingsRegistry::UCommonFrontendSettingsRegistry()
     ResComposite->Conditions.Add(CreatePackageOnlyCondition(TEXT("Condition_Resolution_Pkg")));
 
     UFrontendSettingDependency* ResDependency = CreateDefaultSubobject<UFrontendSettingDependency>(TEXT("Condition_Resolution_Dep"));
-    ResDependency->SourceSettingName = FName("WindowMode");
-    ResDependency->SettingType = EFrontendSettingType::Int; 
+    ResDependency->SourceSettingName = FName("GetFullscreenMode");
+    ResDependency->SettingType = EFrontendSettingType::Int;
+    ResDependency->DisallowedValues.Add(TEXT("1"));
     ResComposite->Conditions.Add(ResDependency);
     
 	Resolution->EditCondition = ResComposite;

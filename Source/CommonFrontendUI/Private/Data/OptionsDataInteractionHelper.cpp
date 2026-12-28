@@ -28,51 +28,61 @@ FString FOptionsDataInteractionHelper::GetValueAsString() const
 		return FString();
 	}
 
-	// First, try to find and call a getter function
+	// First, try to find and call a return-only getter function
 	if (UFunction* Function = Settings->FindFunction(FName(*CachedFunctionOrPropertyPath)))
 	{
-		if (Function->NumParms >= 1 && Function->GetReturnProperty())
+		if (Function->NumParms == 1 && Function->GetReturnProperty())
 		{
 			uint8* Buffer = (uint8*)FMemory_Alloca(Function->ParmsSize);
 			FMemory::Memzero(Buffer, Function->ParmsSize);
+			for (TFieldIterator<FProperty> It(Function); It && It->HasAnyPropertyFlags(CPF_Parm); ++It)
+			{
+				It->InitializeValue_InContainer(Buffer);
+			}
 
 			Settings->ProcessEvent(Function, Buffer);
 
-			FProperty* ReturnProp = Function->GetReturnProperty();
-			if (ReturnProp)
+			FString Result;
+			if (FProperty* ReturnProp = Function->GetReturnProperty())
 			{
 				void* ReturnValueAddress = Buffer + ReturnProp->GetOffset_ForInternal();
 				
 				if (const FFloatProperty* FloatProp = CastField<FFloatProperty>(ReturnProp))
 				{
-					return FString::SanitizeFloat(FloatProp->GetFloatingPointPropertyValue(ReturnValueAddress));
+					Result = FString::SanitizeFloat(FloatProp->GetFloatingPointPropertyValue(ReturnValueAddress));
 				}
 				else if (const FDoubleProperty* DoubleProp = CastField<FDoubleProperty>(ReturnProp))
 				{
-					return FString::SanitizeFloat(DoubleProp->GetFloatingPointPropertyValue(ReturnValueAddress));
+					Result = FString::SanitizeFloat(DoubleProp->GetFloatingPointPropertyValue(ReturnValueAddress));
 				}
 				else if (const FIntProperty* IntProp = CastField<FIntProperty>(ReturnProp))
 				{
-					return FString::FromInt(IntProp->GetSignedIntPropertyValue(ReturnValueAddress));
+					Result = FString::FromInt(IntProp->GetSignedIntPropertyValue(ReturnValueAddress));
 				}
 				else if (const FBoolProperty* BoolProp = CastField<FBoolProperty>(ReturnProp))
 				{
-					return BoolProp->GetPropertyValue(ReturnValueAddress) ? TEXT("true") : TEXT("false");
+					Result = BoolProp->GetPropertyValue(ReturnValueAddress) ? TEXT("true") : TEXT("false");
 				}
 				else if (const FByteProperty* ByteProp = CastField<FByteProperty>(ReturnProp))
 				{
-					return FString::FromInt(ByteProp->GetPropertyValue(ReturnValueAddress));
+					Result = FString::FromInt(ByteProp->GetPropertyValue(ReturnValueAddress));
 				}
 				else if (const FEnumProperty* EnumProp = CastField<FEnumProperty>(ReturnProp))
 				{
 					int64 Val = EnumProp->GetUnderlyingProperty()->GetSignedIntPropertyValue(ReturnValueAddress);
-					return FString::FromInt((int32)Val);
+					Result = FString::FromInt((int32)Val);
 				}
 				else if (const FStrProperty* StrProp = CastField<FStrProperty>(ReturnProp))
 				{
-					return StrProp->GetPropertyValue(ReturnValueAddress);
+					Result = StrProp->GetPropertyValue(ReturnValueAddress);
 				}
 			}
+
+			for (TFieldIterator<FProperty> It(Function); It && It->HasAnyPropertyFlags(CPF_Parm); ++It)
+			{
+				It->DestroyValue_InContainer(Buffer);
+			}
+			return Result;
 		}
 	}
 
@@ -97,14 +107,18 @@ void FOptionsDataInteractionHelper::SetValueFromString(const FString& InStringVa
 		return;
 	}
 
-	// First, try to find and call a setter function
+	// First, try to find and call a setter function (must take at least 1 non-return parameter)
 	if (UFunction* Function = Settings->FindFunction(FName(*CachedFunctionOrPropertyPath)))
 	{
-		// Setter functions typically have 1 parameter (the value) and no return
-		if (Function->NumParms >= 1)
+		const int32 NonReturnParms = Function->NumParms - (Function->GetReturnProperty() ? 1 : 0);
+		if (NonReturnParms >= 1)
 		{
 			uint8* Buffer = (uint8*)FMemory_Alloca(Function->ParmsSize);
 			FMemory::Memzero(Buffer, Function->ParmsSize);
+			for (TFieldIterator<FProperty> It(Function); It && It->HasAnyPropertyFlags(CPF_Parm); ++It)
+			{
+				It->InitializeValue_InContainer(Buffer);
+			}
 
 			// Find the first parameter (excluding return property)
 			for (TFieldIterator<FProperty> It(Function); It && (It->PropertyFlags & CPF_Parm); ++It)
@@ -151,6 +165,10 @@ void FOptionsDataInteractionHelper::SetValueFromString(const FString& InStringVa
 			}
 
 			Settings->ProcessEvent(Function, Buffer);
+			for (TFieldIterator<FProperty> It(Function); It && It->HasAnyPropertyFlags(CPF_Parm); ++It)
+			{
+				It->DestroyValue_InContainer(Buffer);
+			}
 			return;
 		}
 	}

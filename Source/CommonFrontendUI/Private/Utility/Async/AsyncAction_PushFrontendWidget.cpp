@@ -36,11 +36,15 @@ void UAsyncAction_PushFrontendWidget::Activate()
 		return;
 	}
 
+	TWeakObjectPtr<UAsyncAction_PushFrontendWidget> WeakThis(this);
 	Subsystem->PushSoftWidgetAsync(
 		AssociatedTag,
-		[this](EAsyncPushActionState State, UCommonFrontendActivatableWidget* Widget)
+		[WeakThis](EAsyncPushActionState State, UCommonFrontendActivatableWidget* Widget)
 		{
-			InternalCallback(State, Widget);
+			if (WeakThis.IsValid())
+			{
+				WeakThis->InternalCallback(State, Widget);
+			}
 		});
 }
 

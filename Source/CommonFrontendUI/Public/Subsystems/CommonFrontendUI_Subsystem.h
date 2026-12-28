@@ -79,12 +79,14 @@ public:
 	 * @param InScreenMsg - Message body text
 	 * @param InButtons - Array of button labels (strings). If empty, a single "Back" button will be shown.
 	 * @param ButtonClickedCallback - Callback receives the selected label as string
+	 * @param AssociatedTag - Optional modal widget tag (defaults to CFUI.AssociatedTag.ConfirmationDialog when invalid)
 	 */
 	void PushChoiceScreenToModalStackAsync(
 		const FText& InScreenTitle,
 		const FText& InScreenMsg,
 		const TArray<FString>& InButtons,
-		TFunction<void(const FString&)> ButtonClickedCallback);
+		TFunction<void(const FString&)> ButtonClickedCallback,
+		const FGameplayTag& AssociatedTag = FGameplayTag());
 
 	/** Returns the current primary layout widget being displayed (can be null) */
 	UFUNCTION(BlueprintPure, Category = "FrontendUI")

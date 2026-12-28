@@ -129,6 +129,7 @@ void UCommonFrontendUI_LoadingScreenSubsystem::TryUpdateLoadingScreen()
 		TryRemoveLoadingScreen();
 
 		HoldLoadingScreenStartUpTime = -1.f;
+		InitialShaderCount = -1;
 
 		NotifyLoadingScreenVisibilityChanged(false);
 
@@ -164,7 +165,13 @@ bool UCommonFrontendUI_LoadingScreenSubsystem::ShouldShowLoadingScreen()
 	// Primary checks
 	if (CheckTheNeedToShowLoadingScreen())
 	{
-		GetGameInstance()->GetGameViewportClient()->bDisableWorldRendering = true;
+		if (UGameInstance* GI = GetGameInstance())
+		{
+			if (UGameViewportClient* GVC = GI->GetGameViewportClient())
+			{
+				GVC->bDisableWorldRendering = true;
+			}
+		}
 		return true;
 	}
 
@@ -172,7 +179,13 @@ bool UCommonFrontendUI_LoadingScreenSubsystem::ShouldShowLoadingScreen()
 	CurrentLoadingReason = TEXT("Waiting for Texture Streaming");
 #endif
 
-	GetGameInstance()->GetGameViewportClient()->bDisableWorldRendering = false;
+	if (UGameInstance* GI = GetGameInstance())
+	{
+		if (UGameViewportClient* GVC = GI->GetGameViewportClient())
+		{
+			GVC->bDisableWorldRendering = false;
+		}
+	}
 
 	const double CurrentTime = FPlatformTime::Seconds();
 
@@ -302,11 +315,18 @@ void UCommonFrontendUI_LoadingScreenSubsystem::TryDisplayLoadingScreenIfNone()
 		return;
 	}
 
+	UGameInstance* GameInstance = GetGameInstance();
+	UGameViewportClient* GameViewportClient = GameInstance ? GameInstance->GetGameViewportClient() : nullptr;
+	if (!GameViewportClient)
+	{
+		return;
+	}
+
 	const UCommonFrontendLoadingScreenSettings* LoadingScreenSettings = GetDefault<UCommonFrontendLoadingScreenSettings>();
 
 	TSubclassOf<UUserWidget> LoadedWidgetClass = LoadingScreenSettings->GetLoadingScreenWidgetClassChecked();
 
-	UUserWidget* CreatedWidget = UUserWidget::CreateWidgetInstance(*GetGameInstance(), LoadedWidgetClass, NAME_None);
+	UUserWidget* CreatedWidget = UUserWidget::CreateWidgetInstance(*GameInstance, LoadedWidgetClass, NAME_None);
 	if (!CreatedWidget)
 	{
 		UE_LOG(LogTemp, Error, TEXT("LoadingScreen: Failed to create loading widget"));
@@ -411,7 +431,7 @@ void UCommonFrontendUI_LoadingScreenSubsystem::TryDisplayLoadingScreenIfNone()
 
 	CachedCreatedLoadingScreenWidget = FinalOverlayWidget;
 
-	GetGameInstance()->GetGameViewportClient()->AddViewportWidgetContent(
+	GameViewportClient->AddViewportWidgetContent(
 		CachedCreatedLoadingScreenWidget.ToSharedRef(),
 		1000
 	);
@@ -511,10 +531,14 @@ void UCommonFrontendUI_LoadingScreenSubsystem::OpenLevelWithLoadingScreen(UObjec
 	TryUpdateLoadingScreen();
 
 	// Use a timer to delay the level opening, allowing the loading screen to render first.
+	TWeakObjectPtr<UObject> WeakContext(WorldContextObject);
 	FTimerDelegate TimerDelegate;
-	TimerDelegate.BindLambda([WorldContextObject, Level, bAbsolute, Options]()
+	TimerDelegate.BindLambda([WeakContext, Level, bAbsolute, Options]()
 	{
-		UGameplayStatics::OpenLevelBySoftObjectPtr(WorldContextObject, Level, bAbsolute, Options);
+		if (WeakContext.IsValid())
+		{
+			UGameplayStatics::OpenLevelBySoftObjectPtr(WeakContext.Get(), Level, bAbsolute, Options);
+		}
 	});
 
 	FTimerHandle UnusedHandle;
@@ -537,15 +561,20 @@ void UCommonFrontendUI_LoadingScreenSubsystem::ServerTravelWithLoadingScreen(con
 	TryUpdateLoadingScreen();
 
 	// Use a timer to delay the travel so loading screen can display
+	TWeakObjectPtr<UWorld> WeakWorld(World);
 	FTimerDelegate TimerDelegate;
-	TimerDelegate.BindLambda([World, MapName, bAbsolute, Options]()
+	TimerDelegate.BindLambda([WeakWorld, MapName, bAbsolute, Options]()
 	{
+		if (!WeakWorld.IsValid())
+		{
+			return;
+		}
 		FString TravelURL = MapName;
 		if (!Options.IsEmpty())
 		{
 			TravelURL += FString::Printf(TEXT("?%s"), *Options);
 		}
-		World->ServerTravel(TravelURL, bAbsolute);
+		WeakWorld->ServerTravel(TravelURL, bAbsolute);
 	});
 
 	FTimerHandle UnusedHandle;

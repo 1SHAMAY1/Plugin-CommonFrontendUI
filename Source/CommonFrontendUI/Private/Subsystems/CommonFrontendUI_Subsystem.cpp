@@ -76,7 +76,6 @@ void UCommonFrontendUI_Subsystem::RegisterWidgetDataConfigAsync(
 	if (CurrentLayOutWidget && CurrentLayOutWidget->IsValidLowLevel())
 	{
 		CurrentLayOutWidget->RemoveFromParent();
-		CurrentLayOutWidget->ConditionalBeginDestroy();
 		CurrentLayOutWidget = nullptr;
 	}
 
@@ -85,8 +84,15 @@ void UCommonFrontendUI_Subsystem::RegisterWidgetDataConfigAsync(
 	const FSoftClassPath WidgetClassPath = InConfig->PrimaryLayOutWidget.ToString();
 	FStreamableManager& Streamable = UAssetManager::GetStreamableManager();
 
-	Streamable.RequestAsyncLoad(WidgetClassPath, [this, WidgetClassPath, OnLoadedCallback]()
+	TWeakObjectPtr<UCommonFrontendUI_Subsystem> WeakThis(this);
+	Streamable.RequestAsyncLoad(WidgetClassPath, [WeakThis, WidgetClassPath, OnLoadedCallback]()
 	{
+		if (!WeakThis.IsValid())
+		{
+			return;
+		}
+		UCommonFrontendUI_Subsystem* Self = WeakThis.Get();
+
 		UClass* LoadedClass = Cast<UClass>(WidgetClassPath.ResolveClass());
 		if (!LoadedClass || !LoadedClass->IsChildOf(UCommonPrimaryLayoutWidget::StaticClass()))
 		{
@@ -95,7 +101,7 @@ void UCommonFrontendUI_Subsystem::RegisterWidgetDataConfigAsync(
 			return;
 		}
 
-		UWorld* World = GetWorld();
+		UWorld* World = Self->GetWorld();
 		if (!World)
 		{
 			OnLoadedCallback.ExecuteIfBound(nullptr);
@@ -109,16 +115,16 @@ void UCommonFrontendUI_Subsystem::RegisterWidgetDataConfigAsync(
 			return;
 		}
 
-		CurrentLayOutWidget = CreateWidget<UCommonPrimaryLayoutWidget>(PC, LoadedClass);
-		if (!CurrentLayOutWidget)
+		Self->CurrentLayOutWidget = CreateWidget<UCommonPrimaryLayoutWidget>(PC, LoadedClass);
+		if (!Self->CurrentLayOutWidget)
 		{
 			UE_LOG(LogTemp, Error, TEXT("Failed to create layout widget."));
 			OnLoadedCallback.ExecuteIfBound(nullptr);
 			return;
 		}
 
-		CurrentLayOutWidget->AddToViewport();
-		OnLoadedCallback.ExecuteIfBound(CurrentLayOutWidget);
+		Self->CurrentLayOutWidget->AddToViewport();
+		OnLoadedCallback.ExecuteIfBound(Self->CurrentLayOutWidget);
 	});
 }
 
@@ -132,18 +138,25 @@ void UCommonFrontendUI_Subsystem::PushSoftWidgetToStackAsync(
 		return;
 	}
 
+	TWeakObjectPtr<UCommonFrontendUI_Subsystem> WeakThis(this);
 	UAssetManager::Get().GetStreamableManager().RequestAsyncLoad(
 		WidgetClass.ToSoftObjectPath(),
 		FStreamableDelegate::CreateLambda(
-			[WidgetClass, StackTag, AsyncPushActionCallback, this]()
+			[WidgetClass, StackTag, AsyncPushActionCallback, WeakThis]()
 			{
+				if (!WeakThis.IsValid())
+				{
+					return;
+				}
+				UCommonFrontendUI_Subsystem* Self = WeakThis.Get();
+
 				UClass* LoadedWidgetClass = WidgetClass.Get();
-				if (!LoadedWidgetClass || !CurrentLayOutWidget || !CurrentDataConfig)
+				if (!LoadedWidgetClass || !Self->CurrentLayOutWidget || !Self->CurrentDataConfig)
 				{
 					return;
 				}
 
-				UCommonActivatableWidgetContainerBase* TargetStack = CurrentLayOutWidget->FindStackByTag(StackTag);
+				UCommonActivatableWidgetContainerBase* TargetStack = Self->CurrentLayOutWidget->FindStackByTag(StackTag);
 				if (!TargetStack)
 				{
 					return;
@@ -161,10 +174,10 @@ void UCommonFrontendUI_Subsystem::PushSoftWidgetToStackAsync(
 				{
 					AsyncPushActionCallback(EAsyncPushActionState::OnPushed, CreatedWidget);
 
-					FGameplayTag AssociatedTag = CurrentDataConfig->GetAssociatedTagByStackTag(StackTag);
-					FWidgetStackData StackData = CurrentDataConfig->GetStackDataAssociatedTag(AssociatedTag);
+					FGameplayTag AssociatedTag = Self->CurrentDataConfig->GetAssociatedTagByStackTag(StackTag);
+					FWidgetStackData StackData = Self->CurrentDataConfig->GetStackDataAssociatedTag(AssociatedTag);
 
-					LoadedWidgetMap.FindOrAdd(LoadedWidgetClass, StackData);
+					Self->LoadedWidgetMap.FindOrAdd(LoadedWidgetClass, StackData);
 				}
 			}
 		)
@@ -199,7 +212,8 @@ void UCommonFrontendUI_Subsystem::PushChoiceScreenToModalStackAsync(
 	const FText& InScreenTitle,
 	const FText& InScreenMsg,
 	const TArray<FString>& InButtons,
-	TFunction<void(const FString&)> ButtonClickedCallback)
+	TFunction<void(const FString&)> ButtonClickedCallback,
+	const FGameplayTag& AssociatedTag)
 {
 	if (!CurrentDataConfig)
 	{
@@ -214,8 +228,12 @@ void UCommonFrontendUI_Subsystem::PushChoiceScreenToModalStackAsync(
 		return;
 	}
 
+	const FGameplayTag TargetTag = AssociatedTag.IsValid()
+		? AssociatedTag
+		: FGameplayTag(CFUI_GameplayTags::CFUI_AssociatedTag_ConfirmationDialog);
+
 	PushSoftWidgetAsync(
-		CFUI_GameplayTags::CFUI_AssociatedTag_ConfirmationDialog,
+		TargetTag,
 		[Info, ButtonClickedCallback](EAsyncPushActionState InPushState, UCommonFrontendActivatableWidget* PushedWidget)
 		{
 			if (InPushState != EAsyncPushActionState::OnCreated || !PushedWidget)
